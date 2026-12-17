@@ -101,6 +101,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://andrewbharrismd.com/policies.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://andrewbharrismd.com/star-approach-hip-replacement.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -192,6 +197,11 @@
   </url>
   <url>
     <loc>https://andrewbharrismd.com/arthroplasty-risk-calculators.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrewbharrismd.com/hoos-jr-koos-jr-calculator.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
