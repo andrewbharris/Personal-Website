@@ -1,22 +1,23 @@
 /* ============================================
    Andrew B. Harris, MD — Design System
-   Refined Editorial: Fraunces + Inter, paper & ink
+   Fraunces + Inter on white, gray-blue and ink (restyled 2026-12-25)
    ============================================ */
 
 :root {
-  --navy: #14202b;          /* deep ink-navy: footer, solid buttons */
-  --navy-deep: #101a23;
-  --ivory: #faf9f7;         /* warm paper background */
-  --ivory-warm: #f3f1ea;
-  --slate: #5b646c;
-  --slate-light: #8fa9bb;
-  --gold: #38637f;          /* steel-blue accent */
-  --gold-light: #7fa3ba;
-  --accent-soft: #dde8ee;   /* pale accent block behind photos */
-  --ink: #181f26;
-  --ink-soft: #5b646c;
+  --navy: #1b2126;          /* deep ink-navy: footer, solid buttons */
+  --navy-deep: #12171b;
+  --ivory: #f1f3f5;         /* light gray band. Variable names are historic */
+  --ivory-warm: #e4e9ed;
+  --slate: #535e67;
+  --slate-light: #8b98a2;
+  --gold: #3c5a6e;          /* steel-blue accent */
+  --gold-light: #b9c8d3;
+  --accent-soft: #b9c8d3;   /* pale accent block behind photos */
+  --ink: #1b2126;
+  --ink-soft: #424c54;
   --white: #ffffff;
-  --border-hair: #e6e2da;
+  --blue: #b9c8d3;          /* gray-blue field: home hero and page headers */
+  --border-hair: #dbe0e4;
 
   --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -759,7 +760,7 @@ p {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  border: 1px solid rgba(56, 99, 127, 0.35);
+  border: 1px solid rgba(60, 90, 110, 0.35);
   background: var(--ivory-warm);
   display: flex;
   align-items: center;
@@ -925,7 +926,7 @@ section {
   letter-spacing: inherit;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: rgba(56, 99, 127, 0.45);
+  text-decoration-color: rgba(60, 90, 110, 0.45);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
@@ -1806,7 +1807,7 @@ a.stat:hover { background: var(--ivory); }
 .form-field select:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(56,99,127,0.1);
+  box-shadow: 0 0 0 3px rgba(60,90,110,0.1);
 }
 .form-field textarea { resize: vertical; min-height: 150px; }
 
@@ -1946,44 +1947,26 @@ a.stat:hover { background: var(--ivory); }
    The SVG carries its own gradient mask, so the silhouette dissolves toward the
    lower left. It is sized to bleed off the right edge of the band on purpose. */
 /* ===== Page-header motif =====
-   A detailed transparent rendering of the joint, cropped at the right edge of the band and
-   carried down past the bottom border into the white section, where a gradient dissolves it.
-   Geometry and opacities are Andy's, handed over as working pages.
-
-   Two things are done differently from that handoff, deliberately:
-   1. The handoff used `html, body { overflow-x: hidden }` plus `.site-header{position:relative}`
-      to stop the right-hand bleed causing a scrollbar. That kills the sticky site header. Here
-      .ph-motif is itself the clipping frame: it sits flush right and clips ONLY horizontally
-      (overflow-x:clip, overflow-y:visible), so the image can bleed right and down while the
-      header keeps position:sticky. clip rather than hidden, because hidden would make it a
-      scroll container.
-   2. The images are WebP, not the source PNGs. The PNGs are 1.7 MB and 1.9 MB, above the fold,
-      on nine pages.
-
-   The ::after gradient assumes the section under the band is white. That holds on all nine
-   motif pages (every one is followed by section-white). Check before using it elsewhere. */
+   A detailed transparent rendering of the joint at the right of the page-header band.
+   Since 2026-12-25 it stays INSIDE the band (Andy: "confined to the header portion"). It no
+   longer runs into the section below, and the white fade under the band is gone with it.
+   .ph-motif is the clipping frame: the band's own height, flush right, clipped on all sides.
+   Never contain it with overflow-x on html or body, which kills the sticky site header. */
 .page-header { position: relative; overflow: visible; z-index: 1; }
 .page-header .wrap { position: relative; z-index: 2; }
-.page-header::after {
-  content: ''; position: absolute; right: 0; top: calc(100% - 2px);
-  width: 420px; height: 180px; z-index: 2; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.88) 52%, #fff 82%);
-}
 .page-header + section { position: relative; }
 .page-header + section .wrap { position: relative; z-index: 3; }
-
 .ph-motif {
-  position: absolute; top: 50%; transform: translateY(-50%); right: 0;
-  width: 420px; height: 500px;
-  overflow-x: clip; overflow-y: visible;
-  z-index: 1; pointer-events: none;
+  position: absolute; top: 0; bottom: 0; right: 0; width: 420px;
+  overflow: hidden; z-index: 1; pointer-events: none;
 }
 .ph-motif img {
-  position: absolute; top: 0; width: 400px; height: 100%; display: block;
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 400px; height: 500px; display: block;
   object-fit: contain; object-position: center;
 }
-.ph-motif-hip  { opacity: .44; }  .ph-motif-hip img  { right: -12px; }
-.ph-motif-knee { opacity: .50; }  .ph-motif-knee img { right: -4px; }
+.ph-motif-hip  { opacity: .44; }  .ph-motif-hip img  { right: -35px; }
+.ph-motif-knee { opacity: .50; }  .ph-motif-knee img { right: -35px; }
 
 @media (max-width: 1180px) {
   .ph-motif-hip  { opacity: .34; }  .ph-motif-hip img  { right: -56px; }
@@ -1993,7 +1976,7 @@ a.stat:hover { background: var(--ivory); }
   .ph-motif-hip  { opacity: .26; }  .ph-motif-hip img  { right: -100px; }
   .ph-motif-knee { opacity: .30; }  .ph-motif-knee img { right: -92px; }
 }
-@media (max-width: 860px)  { .ph-motif, .page-header::after { display: none; } }
+@media (max-width: 860px)  { .ph-motif { display: none; } }
 
 /* Publications list actions row */
 .pub-actions {
@@ -2105,13 +2088,13 @@ summary:focus-visible,
   display: block; transform: scaleX(-1);
 }
 
-/* Ivory wash, measured from the frame's left edge, so it moves with the frame. */
+/* Gray-blue wash, measured from the frame's left edge, so it moves with the frame. */
 .hm-l::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to right,
-    rgba(250,249,247,0) 54.8%,
-    rgba(250,249,247,.86) 86.5%,
-    rgba(250,249,247,.96) 100%);
+    rgba(185,200,211,0) 54.8%,
+    rgba(185,200,211,.86) 86.5%,
+    rgb(185,200,211) 99%);
 }
 
 @media (max-width: 1180px) { .hm-l { opacity: 0.44; } }
@@ -2339,3 +2322,42 @@ summary:focus-visible,
 }
 .check-field input { width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--gold); flex: none; }
 .form-success[hidden] { display: none !important; }
+
+/* ===== Restyle, 2026-12-25 =====
+   Colour, type weight and corners only. Page layout, order, columns, sizes and spacing are the
+   rules above, unchanged. No pink (Andy's call). Keep this block last. */
+body { background: var(--white); }
+h1, h2, h3, h4, .hero h1, .page-header h1, .section-head h1 { font-weight: 400; letter-spacing: -0.015em; }
+h3, h4, .stat .num, .proc-index h3, .accordion summary, .logotype, .approach-name, .brand, .pull-quote {
+  font-weight: 400; letter-spacing: -0.007em;
+}
+/* small labels in sentence case instead of spaced capitals */
+.brand .brand-sub, .footer-sub, .eyebrow, .hero-eyebrow, .ls-label, .logostrip .ls-label, .logo-caption,
+.nav-group, .society-label, .approach-sub, .accordion-body h4, .timeline-years, .award-yr,
+.theme-ref span, .form-field label, .choice-field legend { text-transform: none; letter-spacing: 0; }
+.brand .brand-sub, .footer-sub { font-size: 13px; font-weight: 500; }
+.brand .brand-sub { line-height: 1.3; }
+.logostrip .ls-label { font-size: 15px; color: var(--ink); }
+.logo-caption, .nav-group, .form-field label, .choice-field legend { font-size: 13px; }
+.site-header { background: var(--white); }
+.brand-mark { border-radius: 10px; }
+.btn, .nav-links .nav-cta { border-radius: 12px; letter-spacing: 0; }
+.nav-links .nav-cta { background: var(--ink); color: var(--white) !important; }
+.nav-links .nav-cta:hover { background: var(--gold); border-color: var(--gold); }
+.nav-links a { color: var(--ink); }
+.nav-menu { border-radius: 16px; overflow: hidden; }
+/* gray-blue fields */
+.hero, .page-header { background: var(--blue); }
+.page-header { border-bottom: 0; }
+.hero .hero-locations, .hero .icon-link { color: var(--ink); }
+.page-header .breadcrumb, .page-header .page-lead, .page-header .page-note, .page-header .eyebrow { color: #2b343b; }
+.page-header .jump-row a, .page-header .policy-toc a { color: var(--ink); border-bottom-color: rgba(27,33,38,.35); }
+a.stat:hover, .proc-index .proc-card:hover { background: var(--ivory); }
+.mono-badge { border: 0; background: var(--blue); }
+.logotype.journal, .pub-list li::before, .award-year, .proc-card .num { font-style: normal; }
+/* corners */
+.hero-photo-col img, .bio-fig img, .photo-pair img { border-radius: 22px; box-shadow: none; }
+.card-grid:not(.proc-index) > .proc-card, .res-card { border-radius: 22px; }
+.wallet-btn, .wallet-site { border-radius: 12px; }
+.form-field input, .form-field textarea, .form-field select { border-radius: 12px; }
+.urgent-box, .accordion-body .help-note { border-left: 0; border-radius: 16px; }

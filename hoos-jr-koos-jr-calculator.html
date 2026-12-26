@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#14202b">
+<meta name="theme-color" content="#1b2126">
 <title>HOOS JR and KOOS JR Calculator | Andrew B. Harris, MD</title>
 <meta name="description" content="Chance of reaching the MCID and substantial clinical benefit 1 year after THA or TKA from the HOOS JR or KOOS JR, based on national registry data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="HOOS JR and KOOS JR Calculator | Andrew B. Harris, MD">
 <meta name="twitter:description" content="Chance of reaching the MCID and substantial clinical benefit 1 year after THA or TKA from the HOOS JR or KOOS JR, based on national registry data.">
 <meta name="twitter:image" content="https://andrewbharrismd.com/assets/img/og-card.jpg">
-<link rel="stylesheet" href="assets/css/style.css?v=47">
+<link rel="stylesheet" href="assets/css/style.css?v=48">
 <style>
 .calc-section{padding-top:34px;}
 .calc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin:0 0 30px;}
@@ -41,7 +41,7 @@
 .score-row{display:flex;align-items:baseline;gap:12px;}
 .score-in{font-family:var(--font-serif);font-size:34px;line-height:1.1;width:120px;padding:6px 10px;border:1px solid var(--ink);border-radius:0;color:var(--ink);background:var(--white);}
 .score-of{font-size:14px;color:var(--slate);}
-.score-slider{width:100%;margin:16px 0 0;accent-color:#38637f;}
+.score-slider{width:100%;margin:16px 0 0;accent-color:#3c5a6e;}
 .survey{margin-top:16px;border-top:1px solid var(--border-hair);padding-top:12px;}
 .survey summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--ink);}
 .q-lead{color:var(--slate);font-size:13.5px;line-height:1.55;margin:10px 0 8px;}
@@ -826,11 +826,11 @@
     function drawChart(){
       var svg = out('chart'), sh = shift(), T1 = m.mcid, T2 = m.scb, s='';
       var cw = svg.clientWidth; if(cw){ W = clamp(cw,320,900); H = W<520 ? 310 : 360; R = W<520 ? 14 : 22; L = W<520 ? 40 : 50; svg.setAttribute('viewBox','0 0 '+W+' '+H); }
-      var small = W<520, F2='font-family="Inter, system-ui, sans-serif"', y0=sy(0), NAVY='#14202b', STEEL='#38637f', GRAY='#5b646c';
+      var small = W<520, F2='font-family="Inter, system-ui, sans-serif"', y0=sy(0), NAVY='#1b2126', STEEL='#3c5a6e', GRAY='#5b646c';
       s+='<defs><linearGradient id="ga-'+j+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+NAVY+'" stop-opacity=".13"/><stop offset="1" stop-color="'+NAVY+'" stop-opacity=".01"/></linearGradient>'
         +'<linearGradient id="gb-'+j+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+STEEL+'" stop-opacity=".12"/><stop offset="1" stop-color="'+STEEL+'" stop-opacity=".01"/></linearGradient></defs>';
-      for(var g=0; g<=100; g+=25){ s+='<line x1="'+sx(0)+'" x2="'+sx(100)+'" y1="'+sy(g/100)+'" y2="'+sy(g/100)+'" stroke="'+(g?'#eeebe4':'#cfcabd')+'"/>'+'<text '+F2+' x="'+(L-9)+'" y="'+(sy(g/100)+4)+'" font-size="11.5" text-anchor="end" fill="#5b646c">'+g+'%</text>'; }
-      for(var v=0; v<=100; v+=(small?25:10)){ s+='<line x1="'+sx(v)+'" x2="'+sx(v)+'" y1="'+y0+'" y2="'+(y0+4)+'" stroke="#cfcabd"/><text '+F2+' x="'+sx(v)+'" y="'+(y0+18)+'" font-size="11.5" text-anchor="middle" fill="#5b646c">'+v+'</text>'; }
+      for(var g=0; g<=100; g+=25){ s+='<line x1="'+sx(0)+'" x2="'+sx(100)+'" y1="'+sy(g/100)+'" y2="'+sy(g/100)+'" stroke="'+(g?'#e4e9ed':'#c3cad0')+'"/>'+'<text '+F2+' x="'+(L-9)+'" y="'+(sy(g/100)+4)+'" font-size="11.5" text-anchor="end" fill="#5b646c">'+g+'%</text>'; }
+      for(var v=0; v<=100; v+=(small?25:10)){ s+='<line x1="'+sx(v)+'" x2="'+sx(v)+'" y1="'+y0+'" y2="'+(y0+4)+'" stroke="#c3cad0"/><text '+F2+' x="'+sx(v)+'" y="'+(y0+18)+'" font-size="11.5" text-anchor="middle" fill="#5b646c">'+v+'</text>'; }
       s+='<text '+F2+' x="'+sx(50)+'" y="'+(y0+40)+'" font-size="12" text-anchor="middle" fill="#5b646c">Preoperative '+m.score+'</text>';
       function seg(T){ var pts=[], end=Math.min(100,100-T); for(var v=0; v<=end+1e-9; v+=0.5){ pts.push([sx(v),sy(prob(m,v,T,sh))]); } return pts; }
       function line(pts){ return pts.map(function(p,i){ return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(''); }
@@ -848,9 +848,9 @@
       function flag(v,strong,pS,pM){
         var x0=fx(v), y1=5, t='';
         t+='<rect x="'+x0+'" y="'+y1+'" width="'+FW+'" height="'+FH+'" rx="2" fill="#fff" stroke="'+(strong?NAVY:'#9aa3aa')+'" stroke-width="'+(strong?1.5:1)+'"/>';
-        t+='<text '+F2+' x="'+(x0+11)+'" y="'+(y1+16)+'" font-size="12.5" font-weight="'+(strong?700:500)+'" fill="#181f26">'+(strong?'This patient: ':'Score ')+(Math.round(v*10)/10)+'</text>';
-        t+='<circle cx="'+(x0+15)+'" cy="'+(y1+30)+'" r="4" fill="'+NAVY+'"/><text '+F2+' x="'+(x0+23)+'" y="'+(y1+34)+'" font-size="12" fill="#181f26">SCB <tspan font-weight="600">'+pct(pS)+'</tspan></text>';
-        t+='<circle cx="'+(x0+90)+'" cy="'+(y1+30)+'" r="4" fill="'+STEEL+'"/><text '+F2+' x="'+(x0+98)+'" y="'+(y1+34)+'" font-size="12" fill="#181f26">MCID <tspan font-weight="600">'+pct(pM)+'</tspan></text>';
+        t+='<text '+F2+' x="'+(x0+11)+'" y="'+(y1+16)+'" font-size="12.5" font-weight="'+(strong?700:500)+'" fill="#1b2126">'+(strong?'This patient: ':'Score ')+(Math.round(v*10)/10)+'</text>';
+        t+='<circle cx="'+(x0+15)+'" cy="'+(y1+30)+'" r="4" fill="'+NAVY+'"/><text '+F2+' x="'+(x0+23)+'" y="'+(y1+34)+'" font-size="12" fill="#1b2126">SCB <tspan font-weight="600">'+pct(pS)+'</tspan></text>';
+        t+='<circle cx="'+(x0+90)+'" cy="'+(y1+30)+'" r="4" fill="'+STEEL+'"/><text '+F2+' x="'+(x0+98)+'" y="'+(y1+34)+'" font-size="12" fill="#1b2126">MCID <tspan font-weight="600">'+pct(pM)+'</tspan></text>';
         return t;
       }
       function marker(v,strong,withFlag){
