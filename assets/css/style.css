@@ -2323,6 +2323,149 @@ summary:focus-visible,
 .check-field input { width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--gold); flex: none; }
 .form-success[hidden] { display: none !important; }
 
+/* ===== Clinical artwork, Homepage A (Codex package Selected-A, 2026-12-27) =====
+   Andy selected these on 2026-12-27. They supersede the earlier motif and home-motif numbers above.
+   Title wrap first, then the artwork rules. The restyle block stays last. */
+/* Reserve space for the artwork. The height helper returns extra line space to the band. */
+@media (min-width: 861px) {
+  .page-header .ph-motif-knee ~ .wrap { --art-space: 289px; }
+  .page-header .ph-motif-hip ~ .wrap { --art-space: 238px; }
+  .page-header .ph-motif ~ .wrap h1 {
+    max-width: calc(50% + 50vw - var(--art-space));
+    text-wrap: balance;
+  }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .page-header .ph-motif-knee ~ .wrap { --art-space: 285px; }
+  .page-header .ph-motif-hip ~ .wrap { --art-space: 217px; }
+}
+@media (min-width: 861px) and (max-width: 1000px) {
+  .page-header .ph-motif-knee ~ .wrap { --art-space: 285px; }
+  .page-header .ph-motif-hip ~ .wrap { --art-space: 173px; }
+}
+
+@media (min-width: 861px) {
+  .page-header .ph-motif ~ .wrap h1.measure-original-title {
+    max-width: none;
+    text-wrap: wrap;
+  }
+  .page-header:has(.ph-motif) {
+    padding-top: calc(52px - var(--line-space, 0px));
+    padding-bottom: calc(40px - var(--line-space, 0px));
+  }
+}
+
+/* Interior artwork. The preferred homepage layout A follows the interior rules.
+   The interior and homepage hip use the same uncropped, transparent 5:7 painting.
+   Place these rules after the page-header and home motif rules, without earlier size presets. */
+.page-header .ph-motif {
+  opacity: .49;
+  pointer-events: none;
+}
+.page-header .ph-motif img {
+  filter: saturate(.78);
+  display: block;
+  object-fit: contain;
+  max-width: none;
+}
+.page-header .ph-motif {
+  width: clamp(124px, 100% - 734px, 246px);
+  right: max(0px, 50% - 766px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 7%, black 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 7%, black 92%, transparent);
+}
+.page-header .ph-motif img {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: auto;
+  height: min(129%, 346px, (100vw - 746px) * 1.45);
+  transform: translate(-50%, -42%);
+  -webkit-mask-image: linear-gradient(to bottom,transparent,black 12%,black 82%,transparent);
+  mask-image: linear-gradient(to bottom,transparent,black 12%,black 82%,transparent);
+}
+.page-header .ph-motif-knee img[src*="partial-knee"] {
+  transform: translate(-50%, -46%);
+}
+.page-header .ph-motif-hip img {
+  -webkit-mask-image: linear-gradient(to bottom,transparent,black 8%,black 89%,transparent),linear-gradient(to left,transparent,black 17%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom,transparent,black 8%,black 89%,transparent),linear-gradient(to left,transparent,black 17%);
+  mask-composite: intersect;
+}
+.page-header .ph-motif-hip img {
+  height: min(100%, 310px, (100vw - 746px) * 1.35);
+  transform: translate(-51%, -48%);
+}
+@media (max-width: 1180px) {
+  .page-header .ph-motif-hip { width: min(212px, 100% - 734px); }
+  .page-header .ph-motif-hip img { height: min(100%, 285px, (100vw - 746px) * 1.35); }
+}
+@media (max-width: 1000px) {
+  .page-header .ph-motif-hip { width: min(170px, 100% - 734px); }
+  .page-header .ph-motif-hip img { height: min(100%, 234px, (100vw - 746px) * 1.35); }
+}
+/* Homepage A. Show the full width of the approved painting above 880px. */
+@media (min-width: 881px) {
+  .hero {
+    --page: 1440px;
+    --photo: 360px;
+    --edge: clamp(25px, 26vw - 273px, 118px);
+    --gap: clamp(24px, 18vw - 180px, 66px);
+    --art: clamp(320px, 46vw - 183px, 420px);
+    --inset: max(0px, 50% - 720px);
+    --clear: clamp(14px, 11vw - 122px, 45px);
+    --copy: calc(.90 * var(--art) + var(--clear));
+    --bleed: clamp(0px, 50vw - 720px, 48px);
+    isolation: isolate;
+  }
+  .hero .wrap {
+    width:100%; max-width:var(--page); padding:0 var(--edge) 0 var(--copy);
+    display:grid; grid-template-columns:minmax(0, 1fr) var(--photo); gap:var(--gap);
+    align-items:center;
+  }
+  .hero .hero-text { min-width:0; }
+  .hero .hm-l {
+    display:block; position:absolute; inset:0 auto 0 var(--inset); width:var(--art);
+    overflow:hidden; pointer-events:none; opacity:.64;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,black var(--bleed));
+    mask-image:linear-gradient(to right,transparent 0,black var(--bleed));
+  }
+  .hero .hm-l::after {display:none}
+  .hero .hm-l img {
+    position:absolute; width:100%; height:auto; max-width:none;
+    display:block; top:0; left:0; right:auto; transform:scaleX(-1);
+    -webkit-mask-image:none; mask-image:none;
+    filter:saturate(.78);
+  }
+}
+@media (min-width:881px) and (max-width:1100px) {
+  .hero {
+    --photo:300px; --edge:clamp(18px, 11vw - 75px, 46px); --gap:22px;
+    --clear:clamp(14px, 12vw - 100px, 30px);
+    --art:clamp(216px, 67vw - 383px, 337px);
+  }
+}
+@media (min-width:881px)  {
+  .hero .hero-langs span { text-wrap:balance; }
+}
+
+@media (min-width:881px) {
+  .hero .hm-l img { top:0; transform:scaleX(-1); }
+  .hero .hm-l { opacity:.64; }
+}
+@media (min-width:1101px) and (max-width:1299px),(min-width:881px) and (max-width:1099px) {
+  /* Andy, 2026-12-27: no blank band above the pelvis. Pin the painting to the top of the hero,
+     as at 1440, and keep only the fade at the foot of the shaft. */
+  .hero .hm-l img {top:0;-webkit-mask-image:linear-gradient(black 0,black 90%,transparent);mask-image:linear-gradient(black 0,black 90%,transparent);}
+}
+
+/* Homepage hip: always taller than the banner so the shaft runs off the foot (Andy, 2026-12-27,
+   chose the 1280px look). Where the column is narrower the painting is enlarged and anchored to
+   the column's right edge, so the stem keeps clear of the headline and the pelvis crops at the window edge. */
+@media (min-width:881px) {
+  .hero .hm-l img { width:auto; height:max(var(--art) * 1.4, 106.4%); left:auto; right:0; transform:scaleX(-1); }
+}
 /* ===== Restyle, 2026-12-25 =====
    Colour, type weight and corners only. Page layout, order, columns, sizes and spacing are the
    rules above, unchanged. No pink (Andy's call). Keep this block last. */

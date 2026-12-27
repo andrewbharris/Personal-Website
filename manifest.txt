@@ -143,3 +143,11 @@ tka-balancing-simulator/media/sim-femurs.webp
 tka-balancing-simulator/media/sim-tension-screen.webp
 tka-balancing-simulator/media/sim-register-screen.webp
 tka-balancing-simulator/media/sim-report-cartilage.webp
+assets/img/mobile/hip-arthritis-normal-vs-arthritic.webp
+assets/img/mobile/hip-arthritis-vs-replacement.webp
+assets/img/mobile/knee-arthritis-normal-vs-arthritic.webp
+assets/img/mobile/knee-replacement-options-four-panel.webp
+assets/img/mobile/leg-length-offset.webp
+assets/img/mobile/medial-arthritis-three-panel.webp
+assets/img/mobile/patellofemoral-arthritis-three-panel.webp
+assets/js/keep-header-height.js

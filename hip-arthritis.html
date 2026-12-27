@@ -6,7 +6,7 @@
 <meta name="description" content="Hip arthritis explained by a hip replacement surgeon: symptoms, causes, diagnosis, treatment without surgery, and when to consider a hip replacement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="Hip Arthritis Treatment & Symptoms | Andrew B. Harris, MD">
 <meta name="twitter:description" content="Hip arthritis explained by a hip replacement surgeon: symptoms, causes, diagnosis, treatment without surgery, and when to consider a hip replacement.">
 <meta name="twitter:image" content="https://andrewbharrismd.com/assets/img/og-card.jpg">
-<link rel="stylesheet" href="assets/css/style.css?v=48">
+<link rel="stylesheet" href="assets/css/style.css?v=49">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -255,7 +255,7 @@
 </header>
 <div id="main" tabindex="-1" class="page-header">
   <div class="ph-motif ph-motif-hip" aria-hidden="true">
-    <img src="assets/img/hip-replacement-motif-detailed.webp" alt="" width="700" height="1050" decoding="async">
+    <img src="assets/img/hip-replacement-motif-detailed.webp" alt="" width="700" height="980" decoding="async">
   </div>
   <div class="wrap">
     <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="patient-resources.html">Patient Resources</a> &nbsp;/&nbsp; Hip Arthritis</div>
@@ -303,7 +303,10 @@
       <p>Hip arthritis is generally diagnosed from the history, the examination and a standing X-ray of the pelvis and hip. Standing films show the joint under load, which is when the space between the ball and socket narrows. MRI is usually not needed, although it has a role when avascular necrosis is suspected, when a fracture is not visible on X-ray, or when the diagnosis is unclear.</p>
       <p>Hip pain and back pain often overlap, so both should be examined.</p>
 <figure style="margin:34px auto 0; max-width:620px;">
-  <img src="assets/img/hip-arthritis-normal-vs-arthritic.webp" width="896" height="909" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;" alt="Anatomical comparison of a normal hip and an arthritic hip, showing the healthy joint space, labrum, and joint capsule on the left, and narrowed joint space, degenerated labrum and cartilage, osteophytes, and a thickened joint capsule on the right.">
+  <picture>
+    <source media="(max-width: 620px)" srcset="assets/img/mobile/hip-arthritis-normal-vs-arthritic.webp" width="720" height="876">
+    <img src="assets/img/hip-arthritis-normal-vs-arthritic.webp" width="1240" height="1258" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;" alt="The healthy hip on the left has an even space between the ball and socket. The arthritic hip on the right shows cartilage loss, narrowing, bone spurs and a thickened capsule.">
+  </picture>
   <figcaption style="margin-top:14px;">
     <p style="font-size:14.5px; color:var(--ink-soft); line-height:1.6; text-align:center; margin:0;">A normal hip on the left and an arthritic hip on the right. The joint space narrows as the cartilage wears, bone spurs form around the rim, and the capsule thickens.</p>
   </figcaption>
@@ -539,6 +542,7 @@
 })();
 </script>
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/keep-header-height.js" defer></script>
 <script>
 /* Keep citation tooltips inside the viewport. Measures the tip text in an offscreen
    probe, then nudges the tooltip horizontally via --tip-shift. The arrow stays put. */
