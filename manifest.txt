@@ -151,3 +151,17 @@ assets/img/mobile/leg-length-offset.webp
 assets/img/mobile/medial-arthritis-three-panel.webp
 assets/img/mobile/patellofemoral-arthritis-three-panel.webp
 assets/js/keep-header-height.js
+assets/img/bearing.webp
+assets/img/hip-space.webp
+assets/img/hip-space-match-0.webp
+assets/img/hip-space-match-1.webp
+assets/img/joint-space.webp
+assets/img/joint-space-match-0.webp
+assets/img/joint-space-match-1.webp
+assets/img/home-setup.webp
+assets/img/nonoperative-care.webp
+assets/img/mobile/bearing.webp
+assets/img/mobile/hip-space.webp
+assets/img/mobile/home-setup.webp
+assets/img/mobile/joint-space.webp
+assets/js/figure-tools.js

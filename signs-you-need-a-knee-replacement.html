@@ -23,7 +23,8 @@
 <meta name="twitter:title" content="Signs You May Need a Knee Replacement | Andrew B. Harris, MD">
 <meta name="twitter:description" content="Signs you may need a knee replacement, from a Chicago knee surgeon: symptoms of knee arthritis, what to try first, and total versus partial knee.">
 <meta name="twitter:image" content="https://andrewbharrismd.com/assets/img/og-card.jpg">
-<link rel="stylesheet" href="assets/css/style.css?v=49">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/style.css?v=50">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -248,6 +249,7 @@
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="brand"><img src="assets/img/abh-mark.png" alt="" class="brand-mark" width="46" height="46"><span class="brand-text">Andrew B. Harris, MD<span class="brand-sub">Hip &amp; Knee · Chicago</span></span></a>
+    <div class="joint-study header-small" aria-hidden="true"><img class="knee" src="assets/img/knee-replacement-motif-detailed.webp" alt="" width="700" height="1050" loading="lazy" decoding="async"></div>
     <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -384,21 +386,22 @@
       <p>This matters even more in the knee than in the hip. A knee X-ray taken lying down can look considerably better than the same knee looks under body weight, because the joint space only collapses when the leg is loaded. Standing films, including a bent-knee view, show what is happening when you actually walk.</p>
       <h3 style="margin:32px 0 9px;">What “bone on bone” actually means</h3>
       <p>The cartilage space has worn down to where the two bones nearly touch. This typically (but not always) is a significant source of pain. On its own this finding does not necessarily mean you need surgery now, although many patients with “bone on bone” arthritis will be having symptoms severe enough to warrant surgery.</p>
-<figure style="margin:34px auto 0; max-width:820px;">
-  <picture>
-    <source media="(max-width: 620px)" srcset="assets/img/mobile/knee-arthritis-normal-vs-arthritic.webp" width="720" height="2132">
-    <img src="assets/img/knee-arthritis-normal-vs-arthritic.webp" width="1640" height="1576" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;" alt="A normal knee has smooth cartilage and an even joint space. The arthritic knee shows cartilage loss, a narrower joint space, bone spurs and a thinner, frayed ACL.">
+<figure class="xray-compare" style="margin:34px auto 0; max-width:820px;">
+  <picture class="xc-static">
+    <source media="(max-width: 620px)" srcset="assets/img/mobile/joint-space.webp" width="720" height="1704">
+    <img src="assets/img/joint-space.webp" width="1640" height="1106" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;" alt="Simulated front projections of the same right knee with a visible gap on the inner side in one view and a much narrower gap in the other. Arrows point to the gap.">
   </picture>
+  <div class="xc-live">
+    <div class="xc-controls" role="group" aria-label="Simulated knee X-ray view">
+      <button type="button" aria-pressed="true" data-src="assets/img/joint-space-match-0.webp" data-alt="Simulated front X-ray of a right knee. An arrow points to a visible gap on the inner side.">Preserved</button>
+      <button type="button" aria-pressed="false" data-src="assets/img/joint-space-match-1.webp" data-alt="Simulated front X-ray of a right knee. An arrow points to a much narrower gap on the inner side.">Narrowed</button>
+    </div>
+    <div class="xc-frame"><img class="xc-img" src="assets/img/joint-space-match-0.webp" width="720" height="904" loading="lazy" decoding="async" alt="Simulated front X-ray of a right knee. An arrow points to a visible gap on the inner side."></div>
+    <span class="xc-status" aria-live="polite"></span>
+  </div>
   <figcaption style="margin-top:14px;">
-    <p style="font-size:14.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:10px; text-align:center;">The same knee is shown first with healthy cartilage and then with arthritis.</p>
-    <ul class="leadership-list" style="font-size:14.5px;">
-      <li><strong>Cartilage</strong> · the smooth layer covering the ends of the femur and tibia<br><span style="color:var(--gold); font-weight:600;">Normal:</span> even and continuous. <span style="color:var(--gold); font-weight:600;">Arthritic:</span> pitted and worn through.</li>
-      <li><strong>Joint space</strong> · the gap between the bones, which is really the cartilage<br><span style="color:var(--gold); font-weight:600;">Normal:</span> clear and open. <span style="color:var(--gold); font-weight:600;">Arthritic:</span> narrowed.</li>
-      <li><strong>Meniscus</strong> · the cushion that sits between femur and tibia<br><span style="color:var(--gold); font-weight:600;">Normal:</span> smooth and intact. <span style="color:var(--gold); font-weight:600;">Arthritic:</span> frayed and torn.</li>
-      <li><strong>ACL</strong> · the ligament in the center of the knee<br><span style="color:var(--gold); font-weight:600;">Normal:</span> intact. <span style="color:var(--gold); font-weight:600;">Arthritic:</span> may be intact or worn, and this helps decide whether a partial knee replacement is possible.</li>
-      <li><strong>Bone spurs (osteophytes)</strong> · extra bone that forms at the edges of a worn joint<br><span style="color:var(--gold); font-weight:600;">Normal:</span> none. <span style="color:var(--gold); font-weight:600;">Arthritic:</span> prominent.</li>
-      <li><strong>Joint capsule</strong> · the sleeve of tissue enclosing the joint<br><span style="color:var(--gold); font-weight:600;">Normal:</span> thin. <span style="color:var(--gold); font-weight:600;">Arthritic:</span> thickened.</li>
-    </ul>
+    <p class="xc-cap-static" style="font-size:14.5px; color:var(--ink-soft); line-height:1.6; text-align:center; margin:0;">The arrows mark the same area on the inner side of the knee. The dark gap narrows in the second view. These simulated views illustrate joint space. They cannot show how much the knee hurts. <a href="knee-arthritis.html#joint-changes" class="text-link">See the illustrated guide to knee arthritis.</a></p>
+    <p class="xc-cap-live" style="font-size:14.5px; color:var(--ink-soft); line-height:1.6; text-align:center; margin:0;">Switch between the two simulated views. The arrow marks the same area on the inner side of the knee, and the dark gap is much narrower in the narrowed view. These simulated views illustrate joint space. They cannot show how much the knee hurts. <a href="knee-arthritis.html#joint-changes" class="text-link">See the illustrated guide to knee arthritis.</a></p>
   </figcaption>
 </figure>
       <h3 style="margin:32px 0 9px;">MRI is usually not needed to diagnose knee arthritis</h3>
@@ -727,6 +730,7 @@
 })();
 </script>
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/figure-tools.js" defer></script>
 <script src="assets/js/keep-header-height.js" defer></script>
 <script>
 /* Keep citation tooltips inside the viewport. Measures the tip text in an offscreen

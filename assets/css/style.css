@@ -2466,6 +2466,110 @@ summary:focus-visible,
 @media (min-width:881px) {
   .hero .hm-l img { width:auto; height:max(var(--art) * 1.4, 106.4%); left:auto; right:0; transform:scaleX(-1); }
 }
+/* ===== Header artwork, Harris-approved package (Andy, 2026-12-28) =====
+   Adapted from the package's Header reference.css. Pairs (hip and knee) on shared pages, About framed
+   by a hip and a knee, a single joint where a page has no .ph-motif slot (.solo), and the nonsurgical
+   painting on the alternatives page. At 860px and below the subject moves into the masthead beside the
+   name (.header-small); the homepage switches at 880px. Decorative only: empty alt, aria-hidden. */
+.joint-study {
+  position: absolute; top: 0; right: max(16px, 50% - 662px); height: 100%; width: var(--band);
+  pointer-events: none; display: flex; align-items: center; justify-content: center; isolation: isolate;
+  overflow: hidden; direction: ltr; gap: 0; opacity: .64; filter: saturate(.79); z-index: 1;
+  -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 91%, transparent);
+  mask-image: linear-gradient(transparent, #000 8%, #000 91%, transparent);
+}
+.joint-study img {
+  display: block; max-width: none; flex: none; object-fit: contain; width: auto; margin: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 89%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 89%, transparent);
+}
+.joint-study .hip {
+  height: min(100%, var(--joint));
+  -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 90%, transparent), linear-gradient(to left, transparent, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent, #000 6%, #000 90%, transparent), linear-gradient(to left, transparent, #000 16%);
+  mask-composite: intersect;
+}
+.joint-study .knee { height: min(122%, var(--joint) * 1.16); transform: translateY(5%); }
+.joint-heading { --band: clamp(250px, 26vw, 390px); --joint: calc(var(--band) * .64); position: relative; }
+.joint-heading .wrap { min-width: 0; }
+@media screen and (min-width: 861px) {
+  .page-header.joint-heading .wrap > * { width: min(100%, calc(50vw + 50% - var(--band) - max(42px, 50vw - 636px))) !important; }
+  .page-header.joint-heading[dir="rtl"] .joint-study { left: max(16px, 50% - 662px); right: auto; }
+  .page-header.joint-heading[dir="rtl"] .wrap > * { margin-right: 0; margin-left: auto; }
+  .joint-heading.solo { --band: clamp(138px, 18vw, 236px); --joint: calc(var(--band) * 1.26); }
+  .joint-heading.book .wrap > * { text-align: center; margin-inline: auto; }
+  .joint-heading.book .joint-study { left: 50%; right: auto; transform: translateX(-50%); width: min(92%, 1160px); justify-content: space-between; }
+  .book .joint-study .hip { transform: scaleX(-1); order: -1; }
+  .book .joint-study .knee { transform: translateY(5%) scaleX(-1); }
+  .page-header.joint-heading .wrap .eyebrow { width: fit-content !important; }
+  .page-header.joint-heading .wrap .wallet-btns { max-width: 420px !important; }
+  .page-header.joint-heading .wrap .wallet-how { max-width: 560px !important; }
+}
+.pair.standard .hip, .header-small .hip { order: -1; transform: scaleX(-1); }
+.pair.standard .knee, .header-small .knee { height: min(103%, var(--joint) * 1.015); transform: translateY(6%); margin-left: 2%; }
+.pair.standard .joint-study { gap: 2.6%; opacity: .68; }
+.header-small { display: none; }
+@media screen and (max-width: 860px) {
+  .joint-study { display: none; }
+  .site-header .wrap:has(.header-small) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-content: space-between;
+    align-items: center; column-gap: 6px; padding-inline: clamp(10px, 4vw, 28px);
+  }
+  .site-header .wrap:has(.header-small) .brand { text-align: left; justify-self: start; }
+  .site-header .wrap:has(.header-small) .nav-links { grid-row: 2; grid-column: 1 / -1; justify-self: center; }
+  .site-header .header-small {
+    --joint: clamp(42px, 13.6vw, 62px); grid-area: 1 / 2; position: relative; display: flex; inset: auto;
+    width: auto; height: var(--joint); opacity: .86; gap: 0;
+  }
+  .site-header .header-small .knee { margin-left: 0; }
+}
+@media screen and (max-width: 365px) {
+  .site-header .wrap:has(.header-small) .brand { font-size: 15px; gap: 7px; }
+  .site-header .wrap:has(.header-small) .brand .brand-sub { font-size: 11px; }
+  .site-header .wrap:has(.header-small) .brand-mark { width: 35px; height: 35px; }
+}
+@media (min-width: 861px) and (max-width: 880px) {
+  body:has(.hero) .site-header .header-small { --joint: 62px; height: 62px; width: 98px; display: flex; position: relative; inset: auto; order: 1; }
+  body:has(.hero) .site-header .nav-links { order: 2; }
+}
+/* Nonsurgical care only. */
+.page-header .option-mid { opacity: .81; filter: saturate(.72); -webkit-mask-image: none; mask-image: none; }
+.page-header .option-mid img { object-fit: contain; width: 89%; height: auto; max-height: 83%; -webkit-mask-image: none; mask-image: none; }
+.site-header .header-small.nonoperative img { width: calc(var(--joint) * 1.39); object-fit: contain; max-height: 90%; -webkit-mask-image: none; mask-image: none; }
+@media print { .joint-study { display: none !important; } }
+
+/* ===== Simulated X-ray comparisons and moved figure keys (2026-12-28) =====
+   .xray-compare shows the static two-panel image until assets/js/figure-tools.js has loaded both
+   matched states; then one 360 x 452 frame with Preserved / Narrowed buttons replaces it in place.
+   Print and no-script always get the static pair. */
+.xray-compare .xc-live { margin: 0 auto; max-width: 360px; display: none; }
+.xray-compare .xc-cap-live { display: none; }
+/* html.js is set by a one-line script in the head of the two symptom pages, before the lazy static
+   image could start downloading; figure-tools.js adds .xc-failed if a matched image will not load. */
+.js .xray-compare:not(.xc-failed) .xc-live, .js .xray-compare:not(.xc-failed) .xc-cap-live { display: block; }
+.js .xray-compare:not(.xc-failed) .xc-static, .js .xray-compare:not(.xc-failed) .xc-cap-static { display: none; }
+.xc-controls { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
+.xc-controls button {
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--white);
+  border: 1px solid var(--ink); border-radius: 12px; padding: 9px 18px; min-height: 44px; cursor: pointer;
+}
+.xc-controls button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.xc-frame { aspect-ratio: 360 / 452; }
+.xc-frame img { width: 100%; height: auto; display: block; }
+.xc-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#joint-changes { scroll-margin-top: 16px; }
+@media (min-width: 861px) { #joint-changes { scroll-margin-top: 108px; } }
+.fig-key { margin-top: 18px; border-top: 1px solid var(--border-hair); }
+.fig-key summary { cursor: pointer; font-size: 14.5px; color: var(--gold); padding: 12px 0; }
+.fig-key .leadership-list { font-size: 14.5px; margin: 0; }
+@media print {
+  .xray-compare .xc-live, .xray-compare .xc-cap-live { display: none !important; }
+  .xray-compare .xc-static, .xray-compare .xc-cap-static { display: block !important; }
+  .xray-compare .xc-static img { display: block !important; }
+  .fig-key[open] summary, .fig-key summary { list-style: none; }
+}
+
 /* ===== Restyle, 2026-12-25 =====
    Colour, type weight and corners only. Page layout, order, columns, sizes and spacing are the
    rules above, unchanged. No pink (Andy's call). Keep this block last. */
