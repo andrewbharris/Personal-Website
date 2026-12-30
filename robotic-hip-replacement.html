@@ -87,7 +87,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=50">
+<link rel="stylesheet" href="assets/css/style.css?v=51">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -350,7 +350,34 @@
       <p>Both of these factors are planned from imaging before the operation and checked against that plan during the surgery. The goal is to restore both leg length and offset of the hip before it wore out, using the other side as a reference where that side is normal.</p>
       <p>In a study of patients having hip replacement for osteonecrosis, leg length after robot-assisted surgery through the posterior approach differed between the legs by about 4 mm, against about 5 mm when the same approach was done manually. Compared with the direct anterior approach done manually, there was no meaningful difference.<sup style="font-size:11px; line-height:0;"><a href="#ref-2" class="cite" data-tip="J Orthop Surg Res, 2023. Propensity score-matched comparison of robot-assisted posterior, manual posterior and manual direct anterior hip replacement in patients operated for osteonecrosis of the femoral head." aria-label="Reference 2">2</a></sup></p>
 
-      <figure style="margin:34px auto 0; max-width:820px;">
+      <div class="ah-mount" style="width:820px" data-first="0" data-full="See the X-ray and illustration together">
+<template>
+<div class="ah-active">
+<div class="ah-rail" role="group" aria-label="Hip planning on a simulated X-ray">
+<button type="button" aria-pressed="false">X-ray</button>
+<button type="button" aria-pressed="false">Template</button>
+<button type="button" aria-pressed="false">Changes</button>
+</div>
+<div class="ah-panels">
+<figure class="ah-view" aria-hidden="true">
+<img class="" src="assets/img/studies/plan-base.webp" alt="This simulated X-ray shows the arthritic hip before the plan is added." width="776" height="1042" loading="lazy" decoding="async" style="--asset:388px">
+<figcaption>This simulated X-ray shows the arthritic hip before the plan is added.</figcaption>
+</figure>
+<figure class="ah-view" aria-hidden="true">
+<img class="" src="assets/img/studies/plan-template.webp" alt="The outlines show the planned positions of the cup, head and stem." width="776" height="1042" loading="lazy" decoding="async" style="--asset:388px">
+<figcaption>The outlines show the planned positions of the cup, head and stem.</figcaption>
+</figure>
+<figure class="ah-view" aria-hidden="true">
+<img class="" src="assets/img/studies/plan-changes.webp" alt="In this example the arrows show the planned changes in leg length and offset." width="776" height="1042" loading="lazy" decoding="async" style="--asset:388px">
+<figcaption>In this example the arrows show the planned changes in leg length and offset.</figcaption>
+</figure>
+</div>
+<span class="ah-live-status" aria-live="polite" aria-atomic="true">
+</span>
+</div>
+</template>
+<div class="ah-still">
+<figure style="margin:34px auto 0; max-width:820px;">
         <picture>
           <source media="(max-width: 620px)" srcset="assets/img/mobile/leg-length-offset.webp" width="720" height="2048">
           <img src="assets/img/leg-length-offset.webp" width="1640" height="1028" loading="lazy" decoding="async"
@@ -365,6 +392,8 @@
           </ul>
         </figcaption>
       </figure>
+</div>
+</div>
       <p>Small differences in leg length are common after any hip replacement and most patients do not notice them. Larger differences are what the planning is meant to avoid. If leg length is something you are worried about, raise it with your surgeon before the operation.</p>
     </div>
   </div>
@@ -564,6 +593,7 @@
 
 
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/compare.js" defer></script>
 <script src="assets/js/keep-header-height.js" defer></script>
 <script>
 (function(){

@@ -135,10 +135,26 @@
     .g-foot { break-before: avoid; }
   }
 
+
+  /* Guide icon and narrow-screen rules, Site-illustrations-v2 package (2026-12-30). */
+  .ah-guide-icon{float:right;width:82px!important;height:82px!important;margin:0 0 8px 15px;mix-blend-mode:multiply}
+  .ah-guide .g-legendgrid{clear:both}
+  .ah-guide .g-sheet{max-width:100%;min-width:0}
+  @media screen and (max-width:770px){
+.ah-guide .g-wrap{padding:10px!important}.ah-guide .g-sheet{box-sizing:border-box}
+.ah-guide .g-head,.ah-guide .g-intro,.ah-guide .g-sec,.ah-guide .g-foot{padding-left:16px!important;padding-right:16px!important}
+.ah-guide .g-head,.ah-guide .g-row,.ah-guide .g-band,.ah-guide .g-foot,.ah-guide .g-notrec{flex-wrap:wrap!important;gap:8px!important}
+.ah-guide .g-head>div{min-width:0;overflow-wrap:anywhere}.ah-guide .g-head .g-qr{margin:4px 0 0!important}
+.ah-guide .g-intro h1{font-size:28px!important}.ah-guide .g-band>span{white-space:normal!important;max-width:100%}
+.ah-guide .g-row>span{width:100%!important;flex:1 1 100%!important}
+.ah-guide .g-legendgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ah-guide .g-notrec{margin-left:16px!important;margin-right:16px!important}
+.ah-guide-icon{width:62px!important;height:62px!important}
+}
+  @media print{.ah-guide-icon{width:56px!important;height:56px!important}.ah-guide .g-sheet{max-width:none}.ah-guide .g-intro{break-inside:avoid}}
 </style>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0dbb83d412b44a49854563b32a7359af"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
-<body>
+<body class="ah-guide">
 <div class="g-wrap" style="display:flex; justify-content:center; padding:24px 24px">
 <div class="g-sheet" style="width:880px; background:#F8F7F3; border:1px solid #DCD8CE; box-shadow:0 2px 22px rgba(22,35,58,0.10); font-family:'Work Sans', sans-serif; color:#16233A">
   <div class="g-head" style="padding:26px 52px 18px; display:flex; align-items:center; gap:20px; border-bottom:2px solid #16233A">
@@ -154,6 +170,7 @@
   </div>
 
   <div class="g-intro" style="padding:22px 52px 18px; border-bottom:1px solid #DCD8CE">
+    <img class="ah-guide-icon" src="../assets/img/studies/guide-knee.webp" alt="" width="88" height="88" loading="lazy" decoding="async" >
     <h1 style="font-family:'Source Serif 4', serif; font-size:38px; line-height:1.1; font-weight:600; margin:0 0 8px; letter-spacing:-0.015em">Non-surgical care for knee arthritis</h1>
     <p style="margin:0 0 13px; font-size:14.5px; line-height:1.6; color:#3F4A5C; max-width:78ch">The treatments below are grouped by how well each one is supported by current research and clinical guidelines. This reflects how confident doctors and scientists are that a treatment relieves knee arthritis pain, for people who are not yet ready for joint replacement surgery or are not candidates for surgery.</p>
     <div class="g-legendgrid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px">

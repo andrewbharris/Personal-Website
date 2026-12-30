@@ -103,7 +103,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=50">
+<link rel="stylesheet" href="assets/css/style.css?v=51">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -374,7 +374,34 @@
       <h3 style="margin:32px 0 9px;">Robotic assistance</h3>
       <p>Robotic assistance is used routinely for partial knee replacement. There is little margin in implant position, since the new surfaces have to work alongside the patient’s own cartilage and ligaments. The <a href="robotic-knee-replacement.html" class="text-link">robotic-assisted knee replacement page</a> covers how that works and what the evidence does and does not show.</p>
     </div>
-      <figure style="margin:34px auto 4px; max-width:1040px;">
+      <div class="ah-mount" style="width:1040px" data-first="0" data-full="See all four knee illustrations">
+<template>
+<div class="ah-active">
+<div class="ah-rail" role="group" aria-label="Medial knee arthritis">
+<button type="button" aria-pressed="false">Normal</button>
+<button type="button" aria-pressed="false">Medial wear</button>
+<button type="button" aria-pressed="false">Partial</button>
+</div>
+<div class="ah-panels">
+<figure class="ah-view" aria-hidden="true">
+<img class="" src="assets/img/studies/knee-native.webp" alt="The smooth joint surfaces are shown for comparison." width="744" height="810" loading="lazy" decoding="async" style="--asset:372px">
+<figcaption style="position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Normal knee.</figcaption>
+</figure>
+<figure class="ah-view" aria-hidden="true">
+<img class="" src="assets/img/studies/knee-inside.webp" alt="The inner compartment on the right of this picture has lost cartilage." width="744" height="810" loading="lazy" decoding="async" style="--asset:372px">
+<figcaption>The inner compartment on the right of this picture has lost cartilage.</figcaption>
+</figure>
+<figure class="ah-view" aria-hidden="true">
+<img class="" src="assets/img/studies/knee-partial.webp" alt="The implant covers the inner compartment of the knee in this example." width="744" height="810" loading="lazy" decoding="async" style="--asset:372px">
+<figcaption>The implant covers the inner compartment of the knee in this example.</figcaption>
+</figure>
+</div>
+<span class="ah-live-status" aria-live="polite" aria-atomic="true">
+</span>
+</div>
+</template>
+<div class="ah-still">
+<figure style="margin:34px auto 4px; max-width:1040px;">
         <picture>
           <source media="(max-width: 620px)" srcset="assets/img/mobile/knee-replacement-options-four-panel.webp" width="720" height="1310">
           <img src="assets/img/knee-replacement-options-four-panel.webp" width="2080" height="990" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;" alt="Four views compare a normal knee with resurfacing of the kneecap groove, replacement of the inner compartment and total knee replacement. The kneecap is omitted to expose the joint surfaces.">
@@ -389,6 +416,8 @@
           </ul>
         </figcaption>
       </figure>
+</div>
+</div>
 
   </div>
 </section>
@@ -586,6 +615,7 @@
 
 
 <script src="assets/js/nav.js"></script>
+<script src="assets/js/compare.js" defer></script>
 <script src="assets/js/keep-header-height.js" defer></script>
 <script>
 (function(){
