@@ -2617,6 +2617,61 @@ summary:focus-visible,
 @media(max-width:540px){.ah-rail{gap:5px}.ah-rail button{font-size:13px;padding:8px 10px}.ah-figure,.ah-mount{margin:22px auto}.ah-heading{gap:11px}.ah-hub{gap:14px}.ah-hub>.ah-symbol{width:56px!important}.ah-intro-icon{width:68px!important}.ah-figure figcaption{font-size:13px;margin-top:0}.ah-location{grid-template-columns:74px 1fr;gap:11px}}
 @media print{.ah-mount .ah-active,.ah-mount details{display:none!important}.ah-mount>.ah-static,.ah-mount>.ah-still{display:block!important}.ah-guide-icon{width:56px!important;height:56px!important}.ah-guide .g-sheet{max-width:none}.ah-guide .g-intro{break-inside:avoid}.ah-mount{break-inside:auto}}
 
+/* ===== Homepage motion (Andy, 2026-12-31) =====
+   1. Hero, tied to scroll above 880px: the hip painting and the headshot recede together as the hero
+      leaves the screen (CSS scroll-driven animation; static where unsupported).
+   2. Everything below the hero reveals once as it comes into view (assets/js/home-motion.js adds
+      .in). Rows of four come apart from the center outward, stacked rows rise in order, and the
+      Locations columns meet in the middle.
+   Off for reduced motion. With no script the page renders exactly as before. */
+@keyframes hm-drift {
+  from { transform: scaleX(-1) translateY(0); opacity: 1; }
+  to   { transform: scaleX(-1) translateY(70px); opacity: .45; }
+}
+@keyframes hm-photo {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to   { transform: translateY(34px) scale(.96); opacity: .85; }
+}
+@media (min-width: 881px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline: --hero-scroll block; }
+    .hero .hm-l img, .hero .photo-frame {
+      animation-duration: 1ms; animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: --hero-scroll; animation-range: exit 0% exit 100%;
+    }
+    .hero .hm-l img { animation-name: hm-drift; }
+    .hero .photo-frame { animation-name: hm-photo; transform-origin: 50% 0; }
+  }
+}
+html.rv [data-rv="rise"],
+html.rv [data-rv="stagger"] > *,
+html.rv [data-rv="spread"] > *,
+html.rv [data-rv="converge"] > * {
+  opacity: 0;
+  transform: translate3d(var(--rx, 0), var(--ry, 18px), 0);
+  transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1), background .18s ease;
+  transition-delay: var(--rd, 0s), var(--rd, 0s), 0s;
+}
+html.rv [data-rv].in, html.rv [data-rv].in > * { opacity: 1; transform: none; }
+html.rv [data-rv="stagger"] > :nth-child(2) { --rd: .09s; }
+html.rv [data-rv="stagger"] > :nth-child(3) { --rd: .18s; }
+html.rv [data-rv="stagger"] > :nth-child(4) { --rd: .27s; }
+html.rv [data-rv="spread"] > *  { --ry: 10px; }
+html.rv [data-rv="spread"] > :nth-child(1) { --rx: 44px;  --rd: .12s; }
+html.rv [data-rv="spread"] > :nth-child(2) { --rx: 14px; }
+html.rv [data-rv="spread"] > :nth-child(3) { --rx: -14px; }
+html.rv [data-rv="spread"] > :nth-child(4) { --rx: -44px; --rd: .12s; }
+html.rv [data-rv="converge"] > :nth-child(1) { --rx: -28px; --ry: 0px; }
+html.rv [data-rv="converge"] > :nth-child(2) { --rx: 28px;  --ry: 0px; }
+@media (max-width: 880px) {
+  /* Stacked or two-up layouts: everything rises, in reading order. */
+  html.rv [data-rv="spread"] > *, html.rv [data-rv="converge"] > * { --rx: 0px; --ry: 16px; }
+  html.rv [data-rv="spread"] > :nth-child(2), html.rv [data-rv="converge"] > :nth-child(2) { --rd: .08s; }
+  html.rv [data-rv="spread"] > :nth-child(3) { --rd: .16s; }
+  html.rv [data-rv="spread"] > :nth-child(4) { --rd: .24s; }
+  html.rv [data-rv="spread"] > :nth-child(1) { --rd: 0s; }
+}
+
 /* ===== Restyle, 2026-12-25 =====
    Colour, type weight and corners only. Page layout, order, columns, sizes and spacing are the
    rules above, unchanged. No pink (Andy's call). Keep this block last. */

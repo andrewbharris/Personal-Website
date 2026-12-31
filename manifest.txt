@@ -207,3 +207,4 @@ assets/img/studies/xr-hip-open.webp
 assets/img/studies/xr-knee-narrow.webp
 assets/img/studies/xr-knee-open.webp
 assets/js/compare.js
+assets/js/home-motion.js
