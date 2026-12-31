@@ -208,3 +208,13 @@ assets/img/studies/xr-knee-narrow.webp
 assets/img/studies/xr-knee-open.webp
 assets/js/compare.js
 assets/js/home-motion.js
+assets/img/studies/revision-balance.webp
+assets/img/studies/revision-biofilm.webp
+assets/img/studies/revision-earlier.webp
+assets/img/studies/revision-gap-static.webp
+assets/img/studies/revision-gap.webp
+assets/img/studies/revision-later-static.webp
+assets/img/studies/revision-later.webp
+assets/img/studies/revision-out-static.webp
+assets/img/studies/revision-out.webp
+assets/img/studies/revision-seated.webp
